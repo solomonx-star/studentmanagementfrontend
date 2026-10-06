@@ -747,15 +747,15 @@ export default function AdminDashboard() {
               <p className="px-5 py-6 text-sm text-body">No defaulters found.</p>
             ) : (
               <ul className="divide-y divide-stroke dark:divide-strokedark">
-                {(defaulters as FeeDefaulter[]).map((d) => (
+                {(defaulters as FeeDefaulter[]).filter((d) => d.student).map((d) => (
                   <li key={d._id} className="flex items-center justify-between gap-2 px-5 py-3">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-meta-1/10 text-xs font-bold text-meta-1 uppercase">
-                        {d.student.fullName.charAt(0)}
+                        {d.student.fullName?.charAt(0) ?? '?'}
                       </div>
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-black dark:text-white">{d.student.fullName}</p>
-                        <p className="text-xs text-body">{d.class.name}</p>
+                        <p className="truncate text-sm font-medium text-black dark:text-white">{d.student.fullName ?? '—'}</p>
+                        <p className="text-xs text-body">{d.class?.name ?? '—'}</p>
                       </div>
                     </div>
                     <div className="shrink-0 text-right">
